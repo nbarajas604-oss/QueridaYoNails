@@ -64,8 +64,8 @@ def titulo(texto):
 def main():
     token = os.environ.get('FB_PAGE_TOKEN', '').strip()
     if not token:
-        print('Falta el secreto FB_PAGE_TOKEN; no se actualiza nada.')
-        return
+        sys.exit('Falta el secreto FB_PAGE_TOKEN; no se actualiza nada. '
+                 'Agrégalo en GitHub: Settings → Secrets and variables → Actions.')
 
     bloqueados = excluidos()
     datos = graph('me/video_reels', token, fields='id,description,created_time', limit=20)

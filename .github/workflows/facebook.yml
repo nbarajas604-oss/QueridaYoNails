@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: write   # para volver a habilitar esta misma tarea
 
 concurrency:
   group: facebook-reels
@@ -19,6 +20,15 @@ jobs:
   actualizar:
     runs-on: ubuntu-latest
     steps:
+      # GitHub pausa las tareas programadas tras 60 días sin actividad en el repositorio.
+      # Va primero para que corra aunque falle la consulta a Facebook.
+      - name: Mantener activa la tarea semanal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/facebook.yml/enable" \
+            || echo "::warning::No se pudo volver a habilitar la tarea semanal."
+
       - uses: actions/checkout@v4
 
       - uses: actions/setup-python@v5
